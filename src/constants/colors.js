@@ -1,4 +1,3 @@
-// Warna khusus splash screen
 export const colorSplash = {
   background: '#005139',
   surface: '#FFFFFF',
@@ -7,7 +6,6 @@ export const colorSplash = {
   track: '#0F6B4E',
 };
 
-// Warna khusus halaman login
 export const colorLogin = {
   background: '#F7FAF6',
   primary: '#005139',
@@ -20,7 +18,29 @@ export const colorLogin = {
   textSecondary: '#404943',
 };
 
-// Warna umum: dipakai AppNavigator dan layar lainnya, misalnya colors.secondary
+export const colorDashboard = {
+  background: '#F7FAF6',
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+  mint: '#97E8C4',
+  heroOverlay: '#0F6B4E',
+  track: '#EBEFEA',
+  chip: '#C9EAD8',
+  chipText: '#19362A',
+  notification: '#B25217',
+};
+
+export const colorTabBar = {
+  background: '#FFFFFF',
+  border: '#D7DDD9',
+  active: '#005139',
+  inactive: '#404943',
+};
+
 const colors = {
   primary: '#172554',
   secondary: '#2563EB',
@@ -43,6 +63,8 @@ const colors = {
   // Supaya colors.colorSplash dan colors.colorLogin tetap bisa dipakai
   colorSplash,
   colorLogin,
+  colorDashboard,
+  colorTabBar,
 };
 
 export default colors;
