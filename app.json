@@ -2,14 +2,17 @@
   "expo": {
     "name": "mobile",
     "slug": "mobile",
+    "scheme": "fintrack",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.agungwira.fintrack"
     },
     "android": {
+      "package": "com.agungwira.fintrack",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -19,6 +22,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "54dc6e1e-45a1-4b6a-be67-1c320ca05864"
+      }
     }
   }
 }

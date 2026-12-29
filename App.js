@@ -1,20 +1,33 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import AppNavigator from "./src/navigation/appNavigator";
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+export default function App(){
+  return <AppNavigator />
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+
+// import { useEffect } from 'react';
+// import { View, Text } from 'react-native';
+// import apiClient from './src/services/apiClient';
+
+// export default function App() {
+//   useEffect(() => {
+//     const testConnection = async () => {
+//       try {
+//         const response = await apiClient.get('/actuator/health');
+//         console.log('API CLIENT SUCCESS:', response.data);
+//       } catch (error) {
+//         console.log('ERROR MESSAGE:', error.message);
+//         console.log('ERROR CODE:', error.code);
+//         console.log('ERROR CONFIG:', error.config?.baseURL);
+//       }
+//     };
+
+//     testConnection();
+//   }, []);
+
+//   return (
+//     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+//       <Text>FinTrack Mobile</Text>
+//     </View>
+//   );
+// }
