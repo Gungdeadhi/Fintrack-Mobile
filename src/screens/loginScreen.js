@@ -1,216 +1,205 @@
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useFonts } from 'expo-font';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { Lexend_600SemiBold } from '@expo-google-fonts/lexend/600SemiBold';
+import { Nunito_400Regular } from '@expo-google-fonts/nunito/400Regular';
+import { Nunito_500Medium } from '@expo-google-fonts/nunito/500Medium';
+import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 
-import { useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-} from 'react-native';
+import { colorLogin } from '../constants/colors';
 
-import colors from '../constants/colors';
-import CustomButton from '../components/customButton';
-import CustomInput from '../components/customInput';
+const MONTHS = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember',
+];
 
 export default function LoginScreen({ navigation }) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const insets = useSafeAreaInsets();
+  const [fontsLoaded, fontError] = useFonts({
+    Lexend_600SemiBold,
+    Nunito_400Regular,
+    Nunito_500Medium,
+    Nunito_700Bold,
+  });
 
-  const handleLogin = () => {
-    if (!email || !password) {
-      Alert.alert('Perhatian', 'Email dan password wajib diisi.');
-      return;
-    }
-
-    Alert.alert(
-      'Informasi',
-      'Fitur login akan dihubungkan ke backend pada tahap integrasi API.'
-    );
-  };
+  const now = new Date();
+  const period = `${MONTHS[now.getMonth()]} ${now.getFullYear()}`;
 
   const handleGoogleLogin = () => {
-    Alert.alert(
-      'Google Login',
-      'Fitur Google Login akan diimplementasikan pada tahap OAuth.'
-    );
+    // TODO: ganti dengan proses login Google yang sebenarnya.
+    navigation.replace('MainTabs');
   };
 
+  // Jika font gagal dimuat, tetap lanjut memakai font sistem.
+  if (!fontsLoaded && !fontError) {
+    return <View style={styles.screen} />;
+  }
+
   return (
-    <KeyboardAvoidingView
-      style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-    >
+    <View style={styles.screen}>
+      <StatusBar style="dark" />
       <ScrollView
-        contentContainerStyle={styles.scrollContent}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+        contentContainerStyle={[
+          styles.content,
+          {
+            paddingTop: insets.top + 16,
+            paddingBottom: Math.max(insets.bottom, 20),
+          },
+        ]}
       >
         <View style={styles.header}>
           <View style={styles.logo}>
-            <Text style={styles.logoText}>F</Text>
+            <MaterialCommunityIcons name="wallet" size={16} color={colorLogin.white} />
           </View>
-
-          <Text style={styles.appName}>FinTrack</Text>
-          <Text style={styles.tagline}>
-            Manage your money, achieve your goals.
-          </Text>
+          <Text style={styles.brand}>FinTrack</Text>
         </View>
 
-        <View style={styles.form}>
-          <Text style={styles.title}>Welcome Back!</Text>
-          <Text style={styles.subtitle}>
-            Sign in to continue to your account.
+        <View style={styles.main}>
+          <View style={styles.badge}>
+            <MaterialCommunityIcons name="shield-check" size={30} color={colorLogin.badgeIcon} />
+          </View>
+          <Text style={styles.title}>Masuk ke FinTrack</Text>
+          <Text style={styles.description}>
+            Gunakan akun Google Anda untuk mencadangkan catatan pengeluaran dan anggaran {period}{' '}
+            dengan aman.
           </Text>
 
-          <View style={styles.inputGroup}>
-            <CustomInput
-              label="Email Address"
-              placeholder="Enter your email"
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-            />
-
-            <CustomInput
-              label="Password"
-              placeholder="Enter your password"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry
-            />
-          </View>
-
-          <Text style={styles.forgotPassword}>
-            Forgot Password?
-          </Text>
-
-          <CustomButton
-            title="Sign In"
-            onPress={handleLogin}
-          />
-
-          <View style={styles.dividerContainer}>
-            <View style={styles.divider} />
-            <Text style={styles.dividerText}>OR</Text>
-            <View style={styles.divider} />
-          </View>
-
-          <CustomButton
-            title="Continue with Google"
-            variant="outline"
-            onPress={handleGoogleLogin}
-          />
-
-          <View style={styles.registerContainer}>
-            <Text style={styles.registerText}>
-              Don't have an account?{' '}
-            </Text>
-
-            <Text
-              style={styles.registerLink}
-              onPress={() => navigation.navigate('Register')}
+          <View style={styles.card}>
+            <Pressable
+              accessibilityRole="button"
+              onPress={handleGoogleLogin}
+              style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
             >
-              Sign Up
-            </Text>
+              <MaterialCommunityIcons name="account-circle-outline" size={20} color={colorLogin.white} />
+              <Text style={styles.buttonText}>Masuk dengan Akun Google</Text>
+            </Pressable>
+            <View style={styles.hint}>
+              <MaterialCommunityIcons name="lock-outline" size={15} color={colorLogin.primary} />
+              <Text style={styles.hintText}>Masuk instan tanpa perlu buat kata sandi baru</Text>
+            </View>
           </View>
         </View>
+
+        <Text style={styles.terms}>
+          Dengan masuk, Anda menyetujui Ketentuan Layanan & Kebijakan Privasi FinTrack.
+        </Text>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    backgroundColor: colors.background,
+    backgroundColor: colorLogin.background,
   },
-  scrollContent: {
+  content: {
     flexGrow: 1,
-    justifyContent: 'center',
-    paddingHorizontal: 24,
-    paddingVertical: 40,
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    gap: 24,
   },
   header: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 40,
+    justifyContent: 'center',
+    gap: 4,
   },
   logo: {
+    width: 28,
+    height: 28,
+    borderRadius: 8,
+    backgroundColor: colorLogin.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  brand: {
+    fontFamily: 'Lexend_600SemiBold',
+    fontSize: 15,
+    lineHeight: 20,
+    color: colorLogin.text,
+  },
+  main: {
+    alignItems: 'center',
+  },
+  badge: {
     width: 64,
     height: 64,
-    borderRadius: 20,
-    backgroundColor: colors.primary,
-    justifyContent: 'center',
+    borderRadius: 24,
+    backgroundColor: colorLogin.badge,
     alignItems: 'center',
+    justifyContent: 'center',
     marginBottom: 12,
   },
-  logoText: {
-    color: colors.white,
-    fontSize: 34,
-    fontWeight: 'bold',
-  },
-  appName: {
-    fontSize: 28,
-    fontWeight: 'bold',
-    color: colors.primary,
-  },
-  tagline: {
-    fontSize: 13,
-    color: colors.textSecondary,
-    marginTop: 6,
-  },
-  form: {
-    width: '100%',
-  },
   title: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: colors.textPrimary,
+    fontFamily: 'Lexend_600SemiBold',
+    fontSize: 28,
+    lineHeight: 36,
+    letterSpacing: -0.4,
+    color: colorLogin.text,
+    textAlign: 'center',
   },
-  subtitle: {
+  description: {
+    maxWidth: 340,
+    marginTop: 4,
+    fontFamily: 'Nunito_400Regular',
     fontSize: 14,
-    color: colors.textSecondary,
-    marginTop: 8,
-    marginBottom: 28,
+    lineHeight: 20,
+    color: colorLogin.textSecondary,
+    textAlign: 'center',
   },
-  inputGroup: {
-    marginBottom: 4,
+  card: {
+    alignSelf: 'stretch',
+    marginTop: 22,
+    padding: 16,
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: colorLogin.cardBorder,
+    backgroundColor: colorLogin.card,
   },
-  forgotPassword: {
-    color: colors.secondary,
-    fontSize: 13,
-    fontWeight: '600',
-    textAlign: 'right',
-    marginBottom: 24,
-  },
-  dividerContainer: {
+  button: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 24,
-  },
-  divider: {
-    flex: 1,
-    height: 1,
-    backgroundColor: colors.border,
-  },
-  dividerText: {
-    color: colors.textSecondary,
-    fontSize: 12,
-    marginHorizontal: 14,
-  },
-  registerContainer: {
-    flexDirection: 'row',
     justifyContent: 'center',
-    marginTop: 28,
+    gap: 8,
+    minHeight: 44,
+    borderRadius: 22,
+    backgroundColor: colorLogin.primary,
   },
-  registerText: {
-    color: colors.textSecondary,
-    fontSize: 14,
+  buttonPressed: {
+    opacity: 0.85,
   },
-  registerLink: {
-    color: colors.secondary,
+  buttonText: {
+    fontFamily: 'Nunito_700Bold',
     fontSize: 14,
-    fontWeight: 'bold',
+    lineHeight: 20,
+    color: colorLogin.white,
+  },
+  hint: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 12,
+    gap: 4,
+  },
+  hintText: {
+    flexShrink: 1,
+    fontFamily: 'Nunito_500Medium',
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 0.1,
+    color: colorLogin.textSecondary,
+  },
+  terms: {
+    alignSelf: 'center',
+    maxWidth: 330,
+    fontFamily: 'Nunito_500Medium',
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 0.1,
+    color: colorLogin.textSecondary,
+    textAlign: 'center',
   },
 });

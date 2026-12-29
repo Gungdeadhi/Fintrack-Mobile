@@ -1,8 +1,9 @@
-
+import { Text } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
+import SplashScreen from '../screens/splashScreen';
 import LoginScreen from '../screens/loginScreen';
 import DashboardScreen from '../screens/dashboardScreen';
 import TransactionScreen from '../screens/transactionScreen';
@@ -13,7 +14,7 @@ const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
 function MainTabs() {
-  return(
+  return (
     <Tab.Navigator
       screenOptions={{
         headerShown: false,
@@ -54,18 +55,25 @@ function MainTabs() {
         }}
       />
     </Tab.Navigator>
-  )
+  );
 }
 
 export default function AppNavigator() {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="Login"
+        initialRouteName="Splash"
         screenOptions={{
           headerShown: false,
         }}
       >
+        <Stack.Screen name="Splash">
+          {({ navigation }) => (
+            // replace: tombol back di Login tidak kembali ke splash
+            <SplashScreen onFinish={() => navigation.replace('Login')} />
+          )}
+        </Stack.Screen>
+
         <Stack.Screen
           name="Login"
           component={LoginScreen}
@@ -77,5 +85,5 @@ export default function AppNavigator() {
         />
       </Stack.Navigator>
     </NavigationContainer>
-  )
+  );
 }
