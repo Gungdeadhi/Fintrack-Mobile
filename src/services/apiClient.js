@@ -1,5 +1,5 @@
 import axios from 'axios';
-import API_BASE_URL from '../constants/api';
+import API_BASE_URL from '../constants/apiConfig';
 import tokenStorage from './tokenStorage';
 
 console.log('API BASE URL:', API_BASE_URL);

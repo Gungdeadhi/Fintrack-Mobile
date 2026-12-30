@@ -1,25 +1,27 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
-
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Lexend_700Bold } from '@expo-google-fonts/lexend/700Bold';
 import { Nunito_500Medium } from '@expo-google-fonts/nunito/500Medium';
 import { Nunito_700Bold } from '@expo-google-fonts/nunito/700Bold';
 
-import { colorSplash } from '../constants/colors';
+import { colorSplash } from '../../../constants/colors';
 
 const BAR_WIDTH = 160;
 
+/**
+ * duration: lama animasi progress bar dalam milidetik.
+ * onFinish: dipanggil saat progress bar penuh. Pindah ke layar berikutnya di sini.
+ */
 export default function SplashScreen({ duration = 2500, onFinish }) {
   const [fontsLoaded, fontError] = useFonts({
     Lexend_700Bold,
     Nunito_500Medium,
     Nunito_700Bold,
   });
-  
+  // Jika font gagal dimuat, tetap lanjut memakai font sistem.
   const ready = fontsLoaded || fontError !== null;
 
   const progress = useRef(new Animated.Value(0)).current;
@@ -69,7 +71,7 @@ export default function SplashScreen({ duration = 2500, onFinish }) {
             </View>
             <View style={styles.security}>
               <MaterialCommunityIcons name="shield-check-outline" size={14} color={colorSplash.mint} />
-              <Text style={styles.securityText}>Kelola Keuangan Anda Dalam Satu Tempat</Text>
+              <Text style={styles.securityText}>Data keuangan terenkripsi lokal</Text>
             </View>
           </View>
         </>
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 32,
-    paddingBottom: 50,
+    paddingBottom: 50, // konten sedikit di atas tengah layar
   },
   logo: {
     width: 80,

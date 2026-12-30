@@ -1,5 +1,5 @@
-import apiClient from './apiClient';
-import tokenStorage from './tokenStorage';
+import apiClient from '../../../services/apiClient';
+import tokenStorage from '../../../services/tokenStorage';
 
 const authService = {
     // Exchange authorization code for tokens

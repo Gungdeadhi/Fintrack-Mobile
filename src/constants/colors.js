@@ -68,3 +68,24 @@ const colors = {
 };
 
 export default colors;
+
+export const colorTransaction = {
+  background: '#F7FAF6',
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+};
+
+export const colorComponent = {
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+  avatar: '#C9EAD8',
+  notification: '#B25217',
+};

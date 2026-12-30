@@ -1,4 +1,4 @@
-import AppNavigator from "./src/navigation/appNavigator";
+import AppNavigator from "./src/navigation/AppNavigator";
 
 export default function App(){
   return <AppNavigator />
