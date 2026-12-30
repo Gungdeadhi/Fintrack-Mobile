@@ -18,8 +18,8 @@ import { colorDashboard } from '../../../constants/colors';
 // Data contoh. Ganti dengan data asli dari API atau penyimpanan lokal.
 const DATA = {
   user: {
-    name: 'Raka',
-    email: 'raka.pratama@gmail.com',
+    name: 'Agung',
+    email: 'agungadhi54@gmail.com',
     avatar: null, // contoh: require('../../../../assets/images/avatar.png') atau { uri: 'https://...' }
   },
   period: 'Desember 2026',

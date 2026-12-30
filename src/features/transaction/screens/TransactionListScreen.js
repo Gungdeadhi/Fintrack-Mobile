@@ -17,7 +17,7 @@ import formatCurrency from '../../../utils/formatCurrency';
 
 // Data contoh. Ganti dengan data asli dari API atau penyimpanan lokal.
 const DATA = {
-  user: { name: 'Raka', avatar: null },
+  user: { name: 'Agung', avatar: null },
   period: 'Desember 2026',
   hasNotification: true,
   total: 3420000,

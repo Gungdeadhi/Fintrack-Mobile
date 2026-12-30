@@ -77,6 +77,19 @@ export const colorBudget = {
   warningSoft: '#FFEDE2',
 };
 
+export const colorProfile = {
+  background: '#F7FAF6',
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+  badge: '#C9EAD8',
+  badgeText: '#19362A',
+  danger: '#BA1A1A',
+};
+
 const colors = {
   primary: '#172554',
   secondary: '#2563EB',
@@ -104,6 +117,7 @@ const colors = {
   colorTransaction,
   colorComponent,
   colorBudget,
+  colorProfile,
 };
 
 export default colors;
