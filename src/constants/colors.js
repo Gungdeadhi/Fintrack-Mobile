@@ -41,6 +41,42 @@ export const colorTabBar = {
   inactive: '#404943',
 };
 
+export const colorTransaction = {
+  background: '#F7FAF6',
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+};
+
+export const colorComponent = {
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+  avatar: '#C9EAD8',
+  notification: '#B25217',
+};
+
+export const colorBudget = {
+  background: '#F7FAF6',
+  primary: '#005139',
+  white: '#FFFFFF',
+  soft: '#F1F5F0',
+  border: '#D0D8D2',
+  text: '#181D1A',
+  textSecondary: '#404943',
+  mint: '#97E8C4',
+  heroOverlay: '#0F6B4E',
+  track: '#EBEFEA',
+  warning: '#B35317',
+  warningSoft: '#FFEDE2',
+};
+
 const colors = {
   primary: '#172554',
   secondary: '#2563EB',
@@ -65,27 +101,9 @@ const colors = {
   colorLogin,
   colorDashboard,
   colorTabBar,
+  colorTransaction,
+  colorComponent,
+  colorBudget,
 };
 
 export default colors;
-
-export const colorTransaction = {
-  background: '#F7FAF6',
-  primary: '#005139',
-  white: '#FFFFFF',
-  soft: '#F1F5F0',
-  border: '#D0D8D2',
-  text: '#181D1A',
-  textSecondary: '#404943',
-};
-
-export const colorComponent = {
-  primary: '#005139',
-  white: '#FFFFFF',
-  soft: '#F1F5F0',
-  border: '#D0D8D2',
-  text: '#181D1A',
-  textSecondary: '#404943',
-  avatar: '#C9EAD8',
-  notification: '#B25217',
-};
